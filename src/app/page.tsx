@@ -1806,154 +1806,55 @@ export default function Portfolio() {
           .footer-link { font-size:9px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--text-3); text-decoration:none; transition:color .2s; }
           .footer-link:hover, .footer-link:active { color:var(--accent); }
 
-          /* ── RESPONSIVE PREMIUM (Mobile First Refinado) ───────────────── */
-@media (max-width: 900px) {
+          /* ── LARGURA: 90% da tela no desktop, do laptop ao ultrawide ── */
+          .navbar-inner, .hero, .section, .footer-inner {
+            width: 90%; max-width: none; padding-left: 0; padding-right: 0;
+          }
 
-  /* Layout geral */
-  .hero-grid, 
-  .about-grid, 
-  .projects-grid, 
-  .skills-grid { 
-    grid-template-columns: 1fr !important; 
-  }
+          /* ── TABLET ── */
+          @media (max-width: 1100px) {
+            .hero-grid { gap: 2rem; }
+            .about-grid, .contact-grid { gap: 2.5rem; }
+            .skills-grid { grid-template-columns: repeat(2,1fr); }
+          }
 
-  /* ── CORREÇÃO DA EXPERIÊNCIA (MOBILE BLINDADO) ── */
-  #experiencia .exp-header {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 14px !important;
-  }
-  
-  #experiencia .exp-header > div {
-    width: 100% !important;
-  }
+          /* ── MOBILE ── */
+          @media (max-width: 900px) {
+            .navbar-inner, .hero, .section, .footer-inner { width: 100%; padding-left: 1.25rem; padding-right: 1.25rem; }
+            .hero { padding-top: 104px; padding-bottom: 48px; }
+            .hero-grid, .about-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr !important; gap: 2rem; }
+            .hero-right { max-width: 420px; width: 100%; margin: 0 auto; }
+            .hero-stats { gap: 2rem; }
+            .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+            .section-sm { padding-top: 1.5rem; padding-bottom: 3rem; }
+            .about-box { padding: 2rem 1.25rem 1.5rem; }
+            .about-tag { right: 1.25rem; }
+            .timeline { padding-left: 18px; }
+            .exp-card { padding: 1.25rem; margin-left: 4px; }
+            #experiencia .exp-header { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
+            #experiencia .exp-header > div { width: 100% !important; }
+            #experiencia .exp-period { margin-top: 0 !important; width: fit-content !important; }
+            .proj-header { height: 88px; }
 
-  #experiencia .exp-period {
-    margin-top: 0 !important;
-    align-self: flex-start !important;
-    width: fit-content !important;
-  }
+            .nav-links { display: none !important; }
+            .logo-meta { display: none; }
+            .nav-right { border-left: none !important; padding-left: 0 !important; }
+            .nav-right .theme-toggle { display: none !important; }
+            .mobile-menu-btn { display: block !important; }
+            .dot-nav { display: none; }
+            .navbar-inner { grid-template-columns: auto 1fr auto !important; direction: rtl; }
+            .navbar-inner > * { direction: ltr; }
+            .logo { border-right: none !important; padding-right: 0 !important; }
 
-  .nav-links { display:none !important; }
-  .logo-meta { display: none; }
-  .nav-right { border-left: none !important; padding-left: 0 !important; }
-  .nav-right .theme-toggle { display: none !important; }
-  .mobile-menu-btn { display:block !important; }
-  .dot-nav { display:none; }
+            .contact-links-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+            .form-input, .form-textarea { font-size: 16px; }
+          }
 
-  .navbar-inner { 
-    grid-template-columns: auto 1fr auto !important; 
-    direction: rtl; 
-  }
+          @media (max-width: 480px) {
+            .btn-primary, .btn-outline { flex: 1 1 100%; justify-content: center; }
+            .hero-bio { font-size: 13.5px; }
+          }
 
-  .navbar-inner > * { direction: ltr; }
-
-  .logo { 
-    border-right: none !important; 
-    padding-right: 0 !important; 
-  }
-
- /* ───────────────────────────────────────────── */
-/* 💎 CONTACT FIX (PADRÃO PROFISSIONAL) */
-/* ───────────────────────────────────────────── */
-
-/* Container único (ESSENCIAL) */
-.contact-container {
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-/* Garante que tudo respeite a mesma largura */
-.contact-links-box,
-.form-box {
-  width: 100%;
-}
-
-/* Remove qualquer limitação antiga */
-.form-box {
-  max-width: none !important;
-}
-
-/* Melhor espaçamento entre blocos */
-.contact-links-box {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-/* Inputs mais profissionais */
-.form-input,
-.form-textarea {
-  font-size: 16px;
-  padding: 14px 12px;
-  transition: all 0.2s ease;
-}
-
-/* Microinteração estilo Stripe */
-.form-input:focus,
-.form-textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.15);
-  transform: scale(1.01);
-}
-
-/* Botão premium */
-.form-submit {
-  width: 100%;
-  padding: 16px;
-  transition: all 0.25s ease;
-}
-
-.form-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
-  
-/* ── GRID BASE (DESKTOP FIRST) ───────────────── */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  justify-content: center;
-  gap: 4rem;
-}
-
-/* ── RESPONSIVO CORRETO ───────────────── */
-@media (max-width: 900px) {
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 2.5rem;
-    padding-inline: 1rem;
-  }
-
-}
-
-.contact-reveal-left,
-.contact-reveal-right {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.contact-left-wrapper {
-  width: 100%;
-  text-align: center;
-}
-
-.form-box {
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-
-
-}
           }
         `}</style>
 
