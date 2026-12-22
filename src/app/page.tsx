@@ -1675,6 +1675,11 @@ export default function Portfolio() {
           .exp-title { font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; color:var(--text-1); }
           .exp-company { font-size:13px; font-weight:600; color:var(--accent); margin-top:4px; }
           .exp-period { font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--text-3); padding:7px 14px; border:1px solid var(--border-2); background:var(--bg-alt); white-space:nowrap; flex-shrink:0; margin-top:4px; transition:background .35s ease; }
+          .exp-card { display:grid; grid-template-columns:minmax(280px,360px) 1fr; column-gap:3rem; }
+          .exp-header { flex-direction:column; gap:14px; margin-bottom:0; padding-bottom:0; border-bottom:none; padding-right:3rem; border-right:1px solid var(--border); }
+          .exp-header .exp-period { margin-top:0; }
+          .exp-stack { display:flex; flex-wrap:wrap; gap:6px; }
+          .exp-list { display:grid; grid-template-columns:1fr 1fr; gap:6px 2.5rem; align-content:center; }
           .exp-item { display:flex; gap:14px; margin-bottom:12px; }
           .exp-bullet { width:5px; height:5px; background:var(--accent); flex-shrink:0; margin-top:8px; }
           .exp-text { color:var(--text-2); line-height:1.75; font-size:13.5px; }
@@ -1813,6 +1818,7 @@ export default function Portfolio() {
 
           /* ── TABLET ── */
           @media (max-width: 1100px) {
+            .exp-list { grid-template-columns: 1fr; }
             .hero-grid { gap: 2rem; }
             .about-grid, .contact-grid { gap: 2.5rem; }
             .skills-grid { grid-template-columns: repeat(2,1fr); }
@@ -1830,7 +1836,9 @@ export default function Portfolio() {
             .about-box { padding: 2rem 1.25rem 1.5rem; }
             .about-tag { right: 1.25rem; }
             .timeline { padding-left: 18px; }
-            .exp-card { padding: 1.25rem; margin-left: 4px; }
+            .exp-card { padding: 1.25rem; margin-left: 4px; display: block; }
+            .exp-header { padding-right: 0; border-right: none; margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+            .exp-list { display: block; }
             #experiencia .exp-header { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
             #experiencia .exp-header > div { width: 100% !important; }
             #experiencia .exp-period { margin-top: 0 !important; width: fit-content !important; }
@@ -2335,9 +2343,15 @@ export default function Portfolio() {
                     <span className="exp-badge">Atual</span>
                     <div className="exp-title">Desenvolvedor Front-end</div>
                     <div className="exp-company">Traço Negócios</div>
+                    <div className="exp-period" style={{ marginTop: 12, display: "inline-block" }}>Mai/2026 – Atual</div>
                   </div>
-                  <div className="exp-period">Mai/2026 – Atual</div>
+                  <div className="exp-stack">
+                    {["React", "Node.js", "MySQL", "Figma", "cPanel", "Vercel"].map((t) => (
+                      <span key={t} className="proj-tag">{t}</span>
+                    ))}
+                  </div>
                 </div>
+                <div className="exp-list">
                 {[
                   "Codifico as telas recebidas prontas no Figma em páginas que funcionam no computador e no celular.",
                   "Desenvolvo também o back-end em Node.js: login do painel, edição dos textos do site e recebimento dos leads do formulário.",
@@ -2350,6 +2364,7 @@ export default function Portfolio() {
                     <p className="exp-text">{t}</p>
                   </div>
                 ))}
+                </div>
               </div>
             </Reveal>
             <Reveal>
@@ -2363,9 +2378,15 @@ export default function Portfolio() {
                     <span className="exp-badge">Estágio</span>
                     <div className="exp-title">Sistemas de Informação</div>
                     <div className="exp-company">Schults Consultoria</div>
+                    <div className="exp-period" style={{ marginTop: 12, display: "inline-block" }}>Jan/2025 – Mar/2025</div>
                   </div>
-                  <div className="exp-period">Jan/2025 – Mar/2025</div>
+                  <div className="exp-stack">
+                    {["Git", "Scrum"].map((t) => (
+                      <span key={t} className="proj-tag">{t}</span>
+                    ))}
+                  </div>
                 </div>
+                <div className="exp-list">
                 {[
                   "Apoio no desenvolvimento e manutenção de sistemas da empresa.",
                   "Correção de erros (bugs) e melhorias técnicas.",
@@ -2377,6 +2398,7 @@ export default function Portfolio() {
                     <p className="exp-text">{t}</p>
                   </div>
                 ))}
+                </div>
               </div>
             </Reveal>
           </div>
