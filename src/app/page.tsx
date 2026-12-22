@@ -2345,11 +2345,6 @@ export default function Portfolio() {
                     <div className="exp-company">Traço Negócios</div>
                     <div className="exp-period" style={{ marginTop: 12, display: "inline-block" }}>Mai/2026 – Atual</div>
                   </div>
-                  <div className="exp-stack">
-                    {["React", "Node.js", "MySQL", "Figma", "cPanel", "Vercel"].map((t) => (
-                      <span key={t} className="proj-tag">{t}</span>
-                    ))}
-                  </div>
                 </div>
                 <div className="exp-list">
                 {[
@@ -2379,11 +2374,6 @@ export default function Portfolio() {
                     <div className="exp-title">Sistemas de Informação</div>
                     <div className="exp-company">Schults Consultoria</div>
                     <div className="exp-period" style={{ marginTop: 12, display: "inline-block" }}>Jan/2025 – Mar/2025</div>
-                  </div>
-                  <div className="exp-stack">
-                    {["Git", "Scrum"].map((t) => (
-                      <span key={t} className="proj-tag">{t}</span>
-                    ))}
                   </div>
                 </div>
                 <div className="exp-list">
