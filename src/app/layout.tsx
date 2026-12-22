@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hiann Alexander — Dev Python & IA",
-  description: "Portfólio de Hiann Alexander, Programador Python, Backend e Inteligência Artificial.",
+  title: "Hiann Alexander — Desenvolvedor Full Stack",
+  description: "Portfólio de Hiann Alexander, desenvolvedor full stack com React, Next.js, Node.js e MySQL.",
   // É aqui que a mágica acontece no Next.js moderno:
   icons: {
     icon: "/raio.png",

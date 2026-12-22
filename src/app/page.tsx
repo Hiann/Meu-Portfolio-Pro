@@ -90,36 +90,6 @@ function TypeWriter({
   );
 }
 
-/* ─── SkillBar ──────────────────────────────────────────────────────────── */
-function SkillBar({
-  name,
-  level,
-  delay = 0,
-}: {
-  name: string;
-  level: number;
-  delay?: number;
-}) {
-  const [ref, inView] = useInView();
-  return (
-    <div ref={ref} className="skill-row">
-      <div className="skill-labels">
-        <span className="skill-name">{name}</span>
-        <span className="skill-pct">{level}%</span>
-      </div>
-      <div className="skill-track">
-        <div
-          className="skill-fill"
-          style={{
-            width: inView ? `${level}%` : "0%",
-            transitionDelay: `${delay}ms`,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
 /* ─── Reveal ────────────────────────────────────────────────────────────── */
 function Reveal({
   children,
@@ -178,13 +148,13 @@ function GlitchText({ text, dim = false }: { text: string; dim?: boolean }) {
 /* ─── Terminal ──────────────────────────────────────────────────────────── */
 function Terminal() {
   const LINES = [
-    { p: "$ python3", o: null },
-    { p: ">>> import hiann", o: null },
+    { p: "$ node", o: null },
+    { p: "> const hiann = require('./hiann')", o: null },
     {
-      p: ">>> hiann.skills",
-      o: "['Python', 'AI/ML', 'Java', 'SQL', 'MongoDB', 'Git']",
+      p: "> hiann.stack",
+      o: "['React', 'Next.js', 'TypeScript', 'Node.js', 'MySQL']",
     },
-    { p: ">>> hiann.contact()", o: "hiannpdr1234@gmail.com | (64) 99281-4550" },
+    { p: "> hiann.contato()", o: "hiannpdr1234@gmail.com | (64) 99281-4550" },
   ];
   const DELAYS = [300, 900, 1500, 2200, 3000];
   const [vis, setVis] = useState(0);
@@ -701,10 +671,40 @@ interface GHRepo {
   topics: string[];
 }
 
+/* Projetos em destaque, na ordem em que aparecem. Os demais ficam no GitHub. */
+const FEATURED = [
+  "monitor-de-sites",
+  "MediFlow",
+  "Stock-Flow",
+  "Meu-Portfolio-Pro",
+  "Devcommand",
+  "Cronometro-tcc",
+];
+
 const REPO_META: Record<
   string,
   { title?: string; desc?: string; tags?: string[] }
 > = {
+  "monitor-de-sites": {
+    title: "Monitor de Sites",
+    desc: "Verifica de tempos em tempos se os sites cadastrados estão no ar, guarda o histórico no MySQL e avisa por e-mail ou Telegram quando algum cai e quando volta.",
+    tags: ["React", "Node.js", "MySQL"],
+  },
+  MediFlow: {
+    title: "MediFlow",
+    desc: "Agenda de consultas para clínicas. Antes de salvar, o servidor confere se o médico já tem paciente naquele horário e recusa o conflito.",
+    tags: ["JavaScript", "FastAPI", "SQLite"],
+  },
+  "Stock-Flow": {
+    title: "Stock Flow",
+    desc: "Controle de estoque com painel de gráficos, histórico de entradas e saídas, lista de reposição e exportação para Excel. Barra a venda sem saldo.",
+    tags: ["JavaScript", "FastAPI", "SQLite"],
+  },
+  "Meu-Portfolio-Pro": {
+    title: "Portfólio",
+    desc: "Este site. Busca os projetos pela API do GitHub, tem tema claro e escuro e um formulário que envia e-mail pelo servidor.",
+    tags: ["Next.js", "TypeScript"],
+  },
   "IA-Analise-Veterinaria": {
     title: "IA para Análise Veterinária",
     tags: ["YOLOv8", "Visão Computacional", "Deep Learning"],
@@ -720,7 +720,11 @@ const REPO_META: Record<
   Conversor_Moedas: { title: "Conversor de Moedas" },
   "Conversor-Moedas": { title: "Conversor de Moedas" },
   Cronometro_tcc: { title: "Cronômetro TCC" },
-  "Cronometro-tcc": { title: "Cronômetro TCC" },
+  "Cronometro-tcc": {
+    title: "Cronômetro TCC",
+    desc: "Treino para a defesa do TCC: cronômetro, checklist, notas e um simulador de banca que lê as perguntas em voz alta. Funciona sem internet.",
+    tags: ["HTML", "CSS", "JavaScript"],
+  },
   Scrum_project_junior: {
     title: "Projeto Scrum Júnior",
     tags: ["Scrum", "Agile"],
@@ -739,7 +743,11 @@ const REPO_META: Record<
     title: "Nexus — Gestão de Produtos",
     tags: ["Python", "Streamlit"],
   },
-  Devcommand: { title: "DevCommand — CLI Tools" },
+  Devcommand: {
+    title: "DevCommand",
+    desc: "Consulta rápida de atalhos e comandos de Git, terminal, VS Code, Markdown, Excel e sistema, com busca.",
+    tags: ["React", "TypeScript"],
+  },
 };
 
 const LANG_COLOR: Record<string, string> = {
@@ -763,12 +771,8 @@ function GitHubProjects() {
       .then((r) => r.json())
       .then((data: GHRepo[]) => {
         const filtered = data
-          .filter((r) => r.name.toLowerCase() !== "hiann")
-          .sort(
-            (a, b) =>
-              new Date(b.updated_at).getTime() -
-              new Date(a.updated_at).getTime(),
-          );
+          .filter((r) => FEATURED.includes(r.name))
+          .sort((a, b) => FEATURED.indexOf(a.name) - FEATURED.indexOf(b.name));
         setRepos(filtered);
         setLoading(false);
       })
@@ -787,7 +791,7 @@ function GitHubProjects() {
           gap: 22,
         }}
       >
-        {Array.from({ length: 15 }).map((_, i) => (
+        {Array.from({ length: FEATURED.length }).map((_, i) => (
           <div
             key={i}
             style={{
@@ -1154,15 +1158,6 @@ export default function Portfolio() {
     { id: "projetos", label: "Projetos" },
     { id: "skills", label: "Skills" },
     { id: "contato", label: "Contato" },
-  ];
-  const SKILLS = [
-    { name: "Python", level: 70, delay: 0 },
-    { name: "Java", level: 40, delay: 80 },
-    { name: "Deep Learning / YOLO", level: 70, delay: 160 },
-    { name: "SQL Server / MySQL", level: 60, delay: 240 },
-    { name: "MongoDB", level: 50, delay: 300 },
-    { name: "Git & Scrum", level: 70, delay: 360 },
-    { name: "HTML / CSS", level: 50, delay: 420 },
   ];
 
   return (
@@ -2130,7 +2125,7 @@ export default function Portfolio() {
                   </span>
                   <span className="status-text">
                     {" "}
-                    Python Dev · Backend · IA
+                    Full Stack · React · Node.js
                   </span>
                 </div>
               </Reveal>
@@ -2147,22 +2142,20 @@ export default function Portfolio() {
                 <div>
                   <TypeWriter
                     words={[
-                      "Programador Python",
-                      "Dev Backend",
-                      "Inteligência Artificial",
-                      "Visão Computacional",
+                      "Desenvolvedor Full Stack",
+                      "Front-end com React e Next.js",
+                      "Back-end com Node.js",
+                      "Banco de dados MySQL",
                     ]}
                   />
                 </div>
               </Reveal>
               <Reveal delay={250}>
                 <p className="hero-bio">
-                  Recém-formado em Sistemas de Informação, busco consolidar meu
-                  espaço no mercado de tecnologia atuando na programação e
-                  análise de sistemas. Trago sólida base em Python, Java e Web
-                  com integração a bancos de dados SQL e NoSQL, vivência em
-                  metodologias ágeis (Scrum) e experiência acadêmica aplicada em
-                  Deep Learning e Visão Computacional.
+                  Desenvolvedor full stack, formado em Sistemas de Informação
+                  pelo IF Goiano. Recebo as telas prontas no Figma e programo o
+                  projeto inteiro: front-end, back-end, banco de dados e painel
+                  administrativo.
                 </p>
               </Reveal>
               <Reveal delay={320}>
@@ -2195,9 +2188,8 @@ export default function Portfolio() {
               <Reveal delay={400}>
                 <div className="hero-stats">
                   {[
-                    { v: 10, s: "+", l: "Projetos" },
-                    { v: 2, s: " anos", l: "Experiência" },
-                    { v: 5, s: "+", l: "Tecnologias" },
+                    { v: 10, s: "+", l: "Projetos no GitHub" },
+                    { v: 6, s: "+", l: "Tecnologias" },
                   ].map((s) => (
                     <div key={s.l}>
                       <div className="stat-num">
@@ -2224,12 +2216,12 @@ export default function Portfolio() {
                   />
                   <div className="profile-overlay" />
                   <div className="profile-info">
-                    <div className="profile-role">Programador Python · IA</div>
+                    <div className="profile-role">Desenvolvedor Full Stack</div>
                     <div className="profile-name">Hiann Alexander</div>
                     <div className="profile-status">
                       <span className="profile-status-dot" />
                       <span className="profile-status-text">
-                        Disponível para projetos
+                        Aberto a vagas remotas
                       </span>
                     </div>
                   </div>
@@ -2248,17 +2240,18 @@ export default function Portfolio() {
               {[0, 1].map((n) => (
                 <span key={n} style={{ display: "flex", gap: 44 }}>
                   {[
-                    "Python",
-                    "Machine Learning",
-                    "Deep Learning",
-                    "YOLOv8",
-                    "SQL Server",
-                    "MongoDB",
-                    "Java",
+                    "JavaScript",
+                    "TypeScript",
+                    "React",
+                    "Next.js",
+                    "Vite",
+                    "Node.js",
+                    "MySQL",
+                    "HTML",
+                    "CSS",
                     "Git",
-                    "Scrum",
-                    "Visão Computacional",
-                    "Automação",
+                    "Figma",
+                    "Vercel",
                   ].map((t) => (
                     <span key={t} className="marquee-item">
                       <span className="marquee-dot" />
@@ -2292,26 +2285,29 @@ export default function Portfolio() {
                       por Trás do Código
                     </h3>
                     <p className="about-p">
-                      Recém-formado em Sistemas de Informação, busco consolidar
-                      meu espaço no mercado de tecnologia atuando em programação
-                      e análise de sistemas. Possuo experiência prática em
-                      projetos acadêmicos e estágio utilizando Python, Java e
-                      desenvolvimento Web (HTML/CSS), com integração a bancos de
-                      dados como SQL Server, MySQL e MongoDB.
+                      Sou desenvolvedor full stack. Recebo as telas prontas no
+                      Figma e programo o projeto inteiro: front-end, back-end,
+                      banco de dados e painel administrativo. O visitante
+                      preenche o formulário do site, a API em Node.js confere os
+                      dados e grava no MySQL, e o contato aparece no painel do
+                      cliente. Pelo mesmo painel, ele entra com login e troca os
+                      textos do site sem mexer no código.
                     </p>
                     <p className="about-p">
-                      Atua na manutenção de sistemas, correção de erros e
-                      implementação de funcionalidades seguindo boas práticas de
-                      código e metodologias ágeis (Scrum). Possui vivência
-                      acadêmica em Inteligência Artificial, desenvolvendo
-                      modelos de Deep Learning e Visão Computacional.
+                      Nos projetos próprios, parto de problemas fáceis de
+                      reconhecer: a clínica que marca dois pacientes no mesmo
+                      horário, a loja que só descobre que o produto acabou na
+                      hora de vender, o estudante que precisa treinar para a
+                      banca do TCC. No TCC, treinei um modelo de visão
+                      computacional para encontrar plaquetas infectadas por
+                      Anaplasma em imagens de microscopia.
                     </p>
                     <div style={{ marginTop: "1.25rem" }}>
                       {[
                         ["Localização", "Goiânia – GO"],
-                        ["Modalidade", "Remoto / Híbrido"],
+                        ["Modalidade", "Remoto"],
                         ["Idiomas", "Português (Nativo), Inglês"],
-                        ["Área de Foco", "Backend & Visão Computacional"],
+                        ["Área de Foco", "Desenvolvimento Full Stack"],
                         ["Interesses", "Arquiteturas Escaláveis, Micro-SaaS"],
                       ].map(([k, v]) => (
                         <div key={k} className="info-row">
@@ -2325,18 +2321,15 @@ export default function Portfolio() {
                 <Reveal delay={120}>
                   <div>
                     <p className="about-stack-title">Stack Principal</p>
-                    {SKILLS.map((s) => (
-                      <SkillBar key={s.name} {...s} />
-                    ))}
                     <div className="tag-list">
                       {[
-                        "Python",
-                        "Java",
-                        "SQL Server",
+                        "JavaScript",
+                        "TypeScript",
+                        "React",
+                        "Next.js",
+                        "Vite",
+                        "Node.js",
                         "MySQL",
-                        "MongoDB",
-                        "YOLO",
-                        "Scrum",
                         "HTML/CSS",
                       ].map((t) => (
                         <span key={t} className="tag">
@@ -2431,6 +2424,34 @@ export default function Portfolio() {
               <div className="timeline-dot-inner" />
             </div>
             <Reveal>
+              <div className="card exp-card" style={{ marginBottom: 22 }}>
+                <div
+                  className="corner tl"
+                  style={{ borderColor: `rgba(var(--accent-rgb),.3)` }}
+                />
+                <div className="exp-header">
+                  <div>
+                    <span className="exp-badge">Atual</span>
+                    <div className="exp-title">Desenvolvedor Front-end</div>
+                    <div className="exp-company">Traço Negócios</div>
+                  </div>
+                  <div className="exp-period">Mai/2026 – Atual</div>
+                </div>
+                {[
+                  "Codifico as telas recebidas prontas no Figma em páginas que funcionam no computador e no celular.",
+                  "Desenvolvo também o back-end em Node.js: login do painel, edição dos textos do site e recebimento dos leads do formulário.",
+                  "Crio e configuro os bancos MySQL que guardam conteúdo, usuários e contatos.",
+                  "Monto o painel administrativo em que o cliente edita o site e acompanha os contatos recebidos.",
+                  "Publico e atualizo as aplicações Node.js no servidor (cPanel) e na Vercel.",
+                ].map((t, i) => (
+                  <div key={i} className="exp-item">
+                    <span className="exp-bullet" />
+                    <p className="exp-text">{t}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal>
               <div className="card exp-card">
                 <div
                   className="corner tl"
@@ -2481,29 +2502,35 @@ export default function Portfolio() {
             {[
               {
                 icon: "⬡",
-                title: "Programação",
-                items: ["Python", "Java", "HTML / CSS", "Automação de Tarefas"],
+                title: "Front-end",
+                items: [
+                  "React",
+                  "Next.js",
+                  "Vite",
+                  "JavaScript / TypeScript",
+                  "HTML / CSS a partir do Figma",
+                ],
               },
               {
                 icon: "◈",
-                title: "Dados & IA",
+                title: "Back-end & Banco",
                 items: [
-                  "SQL Server / MySQL",
-                  "MongoDB",
-                  "Deep Learning",
-                  "Visão Computacional (YOLO)",
-                  "Coleta e Rotulagem de Dados",
+                  "Node.js",
+                  "APIs REST",
+                  "MySQL",
+                  "Painel administrativo com login",
+                  "Noções de cibersegurança",
                 ],
               },
               {
                 icon: "◻",
-                title: "Ferramentas & Métodos",
+                title: "Ferramentas & Publicação",
                 items: [
                   "Git / GitHub",
-                  "Scrum / Agile",
-                  "Windows",
-                  "Debugging & Code Review",
-                  "Documentação Técnica",
+                  "VS Code",
+                  "Claude Code",
+                  "Figma",
+                  "cPanel / Vercel",
                 ],
               },
             ].map((c, i) => (
@@ -2555,8 +2582,8 @@ export default function Portfolio() {
                 </h3>
 
                 <p className="contact-desc">
-                  Disponível para projetos de IA, automações, arquiteturas de
-                  sistema ou oportunidades de estágio/trabalho.
+                  Aberto a vagas remotas de desenvolvedor full stack e a
+                  projetos com front-end, back-end e painel administrativo.
                 </p>
 
                 <div className="contact-links-box">
